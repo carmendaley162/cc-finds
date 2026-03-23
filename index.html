@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CC Finds</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>CC Finds</h1>
+    <nav>
+      <a href="#wine" class="nav-link active" data-tab="wine">Wine</a>
+      <a href="#happy-hours" class="nav-link" data-tab="happy-hours">Happy Hours</a>
+      <a href="#restaurant-deals" class="nav-link" data-tab="restaurant-deals">Restaurant Deals</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="wine" class="tab-content active">
+      <h2>Wine</h2>
+      <div class="table-wrapper">
+        <table id="wine-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Type</th>
+              <th>Price</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Populated at build time -->
+          </tbody>
+        </table>
+      </div>
+      <p class="empty-state">No data yet. Connect Google Sheets to populate this table.</p>
+    </section>
+
+    <section id="happy-hours" class="tab-content">
+      <h2>Happy Hours</h2>
+      <div class="table-wrapper">
+        <table id="happy-hours-table">
+          <thead>
+            <tr>
+              <th>Venue</th>
+              <th>Day(s)</th>
+              <th>Time</th>
+              <th>Details</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Populated at build time -->
+          </tbody>
+        </table>
+      </div>
+      <p class="empty-state">No data yet. Connect Google Sheets to populate this table.</p>
+    </section>
+
+    <section id="restaurant-deals" class="tab-content">
+      <h2>Restaurant Deals</h2>
+      <div class="table-wrapper">
+        <table id="restaurant-deals-table">
+          <thead>
+            <tr>
+              <th>Restaurant</th>
+              <th>Deal</th>
+              <th>Day(s)</th>
+              <th>Details</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Populated at build time -->
+          </tbody>
+        </table>
+      </div>
+      <p class="empty-state">No data yet. Connect Google Sheets to populate this table.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>CC Finds &mdash; Last updated: <span id="last-updated"><!--BUILD_DATE--></span></p>
+  </footer>
+
+  <script>
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const tab = link.dataset.tab;
+
+        document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(s => s.classList.remove('active'));
+
+        link.classList.add('active');
+        document.getElementById(tab).classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
